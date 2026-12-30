@@ -112,15 +112,15 @@ the name of the profile created by `eksctl` follows the pattern: `eksctl-Karpent
 [#eksctl-karpenter-controller-policy]
 == Karpenter controller policy
 
-The IAM policy that `eksctl` attaches to the Karpenter controller follows the
+As of `eksctl` 0.235.0, the IAM policy that `eksctl` attaches to the Karpenter controller follows the
 https://karpenter.sh/docs/reference/cloudformation/[Karpenter reference policy]. `iam:PassRole` is only allowed for the
 node role created by `eksctl` (`eksctl-KarpenterNodeRole-<cluster-name>`). Instance termination, launch template deletion,
 tagging, and instance profile management are limited to resources that Karpenter has tagged for the cluster. If an
 `EC2NodeClass` uses a different `role`, or an `instanceProfile` that contains a different role, grant the Karpenter
 controller role (`eksctl-<cluster-name>-iamservice-role`) `iam:PassRole` on that role as well.
 
-Clusters whose Karpenter stack was created by an `eksctl` release earlier than 0.235.0 keep the earlier policy. For
-the updated policy and how to apply it to those clusters, see <<announcements-karpenter-controller-policy>>.
+Clusters whose Karpenter stack was created by an earlier `eksctl` release keep the earlier policy. For the updated
+policy and how to apply it to those clusters, see <<announcements-karpenter-controller-policy>>.
 
 ## Automatic Security Group Tagging
 
